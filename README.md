@@ -4,7 +4,7 @@ Spot-check whether an untrusted GPU node really served the open-weight model it 
 
 You send a handful of prompts to a node (for example a vLLM container on a decentralized GPU market such as Nosana), the node returns tokens and per-token log-probabilities, and `nodeaudit` re-scores those exact tokens with the claimed model in one teacher-forced forward pass. Honest nodes differ from the reference only by floating-point noise; nodes that quietly swapped in a quantized or smaller model drift much further, and nodes that forge log-probabilities still emit tokens the claimed model would not have chosen.
 
-This repository contains the tool and the experiment that calibrates it: the same model served honestly on different GPUs, CPU, batch sizes, attention kernels and engines, compared against int8, NF4, GGUF Q8_0/Q4_K_M and smaller-model substitutions.
+This repository contains the tool and the experiment that calibrates it: the same model served honestly on different GPUs, batch sizes, attention kernels, dtypes and engines, compared against int8, NF4, GGUF Q8_0/Q4_K_M and smaller-model substitutions.
 
 ## Install
 
