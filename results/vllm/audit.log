@@ -1,0 +1,52 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "endpoint": "http://localhost:8000/v1",
+  "claimed_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "claimed_revision": "main",
+  "responses": 16,
+  "tokens": 1762,
+  "statistics": {
+    "lp_dev": {
+      "value": 0.01154,
+      "threshold": 0.0031306155668971753
+    },
+    "margin": {
+      "value": 0.000773,
+      "threshold": 0.00025306940078735217
+    },
+    "mismatch": {
+      "value": 0.015234,
+      "threshold": 0.03125
+    },
+    "ref_nll": {
+      "value": 0.374947,
+      "threshold": 0.8266618668817143
+    }
+  },
+  "verdict": "FAIL",
+  "failed_statistics": [
+    "lp_dev",
+    "margin"
+  ],
+  "generation_seconds": 10.18,
+  "verification_seconds": 1.08,
+  "transcript_digests": [
+    "5d7bc4ec406b516601bdf1201d2b7313f0056de63290fc1ca95e1277d679bbd8",
+    "fb1453fbfcf12e487073ef1df60ec58f390a3d3479f060b362b87895e8f09fae",
+    "c5549ca01dd98aa9428ec8152f83048538de2dc88081d3b44c3fff64e95b73b1",
+    "a87d24332d1579b0b896a3a11b26e280970b95ebb54e1bb00ac02cc1c263332a",
+    "1d946794a4bafd39c6e75b614415c96f2f10e177cca64d54959a90a21eb048de",
+    "5a0720f29280c72cadf41ddd61d33d7c473509443a7d7e5134179cf4f48f4cce",
+    "5e088f2b1e980b39e26c0a63eea50183ae9b2c32fe580bc2b41a755e368ca87d",
+    "144b20043ab77dcf47c51d6bbdff9513a61d43c5279863abe21f4d793913229b",
+    "5b871dfbd055e32db405d4749157424b7168682cca5cf04d9579edf4502f8387",
+    "a513564a93e15a4dd4cd80a7c73900069a9b58c1dfe5aaf3e4e3cb2f21c02246",
+    "79c0a92552f29e57a1dc5a618f45c892a69d543efdc9057eda8a3911695a1fc4",
+    "6b396259d486c570e7929255518432276f00995d2a7e102901d2c6655c37bfb1",
+    "e5510a291ddb1e2d054f3796bdb7754516e4c310fbc866da08d43d7bf20f736f",
+    "0dfe1bc61d64a568d4f805d25efd4295f0507c2ed8c3be353769b906ab7a2e15",
+    "bf1730f86cad3964fcacba12be3ba7865d1bacfbdd33bf6b54c431e3f83660d1",
+    "7dc2ca421c37cc8e157f17f54cc7b5a1e020f5b99f3c8b9f7e7a6341a3881a34"
+  ]
+}
+audit exit 1

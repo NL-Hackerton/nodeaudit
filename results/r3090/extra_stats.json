@@ -1,0 +1,55 @@
+{
+  "identical_greedy_outputs_vs_hf_fp16_b1_rtx3090": {
+    "cheat_0.5b": 1,
+    "cheat_0.5b_forged": 1,
+    "cheat_0.5b_forged_first32": 1,
+    "cheat_gguf_q4_k_m": 2,
+    "cheat_gguf_q8_0": 2,
+    "cheat_int8": 6,
+    "cheat_nf4": 1,
+    "gray_bf16_b1": 36,
+    "honest_3080ti_fp16_b1": 120,
+    "honest_3080ti_fp16_b8": 99,
+    "honest_fp16_b1": 120,
+    "honest_fp16_b8": 99,
+    "honest_fp32_b1": 98,
+    "honest_fp32_eager": 98,
+    "honest_gguf_fp16": 4
+  },
+  "hf_reference_auc_vs_honest_llamacpp_fp16": {
+    "cheat_gguf_q8_0:lp_dev": 0.4997916666666667,
+    "cheat_gguf_q8_0:margin": 0.5086111111111111,
+    "cheat_gguf_q4_k_m:lp_dev": 0.8954861111111111,
+    "cheat_gguf_q4_k_m:margin": 0.7528472222222222
+  },
+  "vllm_runs": {
+    "vllm": {
+      "lp_dev": 0.01204043457239841,
+      "margin": 0.0006165327504277229,
+      "mismatch": 0.012760416666666666,
+      "share_above_threshold": {
+        "lp_dev": 0.9916666666666667,
+        "margin": 0.3
+      },
+      "identical_to_hf_fp16_b1": 34,
+      "collect_log": "wrote 120 transcripts to /work/out/transcripts/honest_vllm.greedy.jsonl in 79.5s"
+    },
+    "vllm_fp16": {
+      "lp_dev": 0.0015288050538933738,
+      "margin": 1.368472973505656e-05,
+      "mismatch": 0.0018229166666666667,
+      "share_above_threshold": {
+        "lp_dev": 0.016666666666666666,
+        "margin": 0.025
+      },
+      "identical_to_hf_fp16_b1": 98,
+      "collect_log": "wrote 120 transcripts to /work/out/vllm_fp16/transcripts/honest_vllm_float16.greedy.jsonl in 154.1s"
+    }
+  },
+  "seconds_per_response_rtx3090_hf": {
+    "generate:0.0": 2.5587999999999997,
+    "generate:0.7": 2.6351999999999998,
+    "verify:0.0": 0.0543,
+    "verify:0.7": 0.05416666666666667
+  }
+}

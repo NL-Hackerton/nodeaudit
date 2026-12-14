@@ -1,0 +1,29 @@
+{
+  "reference": "llama.cpp 0.3.37 qwen2.5-1.5b-instruct-fp16.gguf@91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "seconds": 188.5,
+  "nodes": {
+    "honest_gguf_fp16": {
+      "lp_dev": 0.012091642850678147,
+      "margin": 0.0003731187764385789,
+      "mismatch": 0.010592314747183768,
+      "auc_lp_dev": NaN,
+      "auc_margin": NaN
+    },
+    "cheat_gguf_q8_0": {
+      "lp_dev": 0.020689354304949763,
+      "margin": 0.0012233515395810351,
+      "mismatch": 0.017446413368620472,
+      "auc_lp_dev": 0.8877777777777778,
+      "auc_margin": 0.7107986111111111
+    },
+    "cheat_gguf_q4_k_m": {
+      "lp_dev": 0.09566260450367574,
+      "margin": 0.031063835922984097,
+      "mismatch": 0.07309272255973605,
+      "auc_lp_dev": 1.0,
+      "auc_margin": 0.9776388888888888
+    }
+  }
+}

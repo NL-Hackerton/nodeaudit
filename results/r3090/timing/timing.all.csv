@@ -1,0 +1,5 @@
+phase,label,temperature,transcripts,tokens,seconds
+generate,honest_fp16_b1,0.0,30,3390,76.764
+generate,honest_fp16_b1,0.7,30,3443,79.056
+verify,honest_fp16_b1.greedy,0.0,30,,1.629
+verify,honest_fp16_b1.t0.7,0.7,30,,1.625

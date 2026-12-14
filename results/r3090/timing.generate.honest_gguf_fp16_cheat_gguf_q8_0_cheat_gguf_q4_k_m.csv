@@ -1,0 +1,7 @@
+phase,label,temperature,transcripts,tokens,seconds
+generate,honest_gguf_fp16,0.0,120,13661,103.082
+generate,honest_gguf_fp16,0.7,120,13814,138.276
+generate,cheat_gguf_q8_0,0.0,120,13724,75.913
+generate,cheat_gguf_q8_0,0.7,120,13786,110.415
+generate,cheat_gguf_q4_k_m,0.0,120,13628,66.359
+generate,cheat_gguf_q4_k_m,0.7,120,14055,105.038

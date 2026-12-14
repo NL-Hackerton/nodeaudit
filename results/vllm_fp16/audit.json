@@ -1,0 +1,47 @@
+{
+  "endpoint": "http://localhost:8000/v1",
+  "claimed_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "claimed_revision": "main",
+  "responses": 16,
+  "tokens": 1764,
+  "statistics": {
+    "lp_dev": {
+      "value": 0.001455,
+      "threshold": 0.0031306155668971753
+    },
+    "margin": {
+      "value": 3e-05,
+      "threshold": 0.00025306940078735217
+    },
+    "mismatch": {
+      "value": 0.001953,
+      "threshold": 0.03125
+    },
+    "ref_nll": {
+      "value": 0.373169,
+      "threshold": 0.8266618668817143
+    }
+  },
+  "verdict": "PASS",
+  "failed_statistics": [],
+  "generation_seconds": 19.81,
+  "verification_seconds": 1.56,
+  "transcript_digests": [
+    "f029a836f1eac7eee232b5c6be21b680f1f81325a1bea02ae7effe25eba4c1ac",
+    "1d527434ec8774b3f440fd3d0e24994ae44d071a27e4e63d0850929fca0bdbe0",
+    "31c861d06be241654f51244e0cbd84588f6af30de3b4bc740e54290afad6f936",
+    "a51441f7ef2d0c8694920aa8c4821192c154c219fe5ca967cdd0b32481d22a04",
+    "84e345f442956cebcc38859348009a7bf76fe3eb6740127f8c7a8c070f968bc9",
+    "49b57546a63c9282bf2d37f7d2b76b3acbe304ea985bf486a5f36e99587cc741",
+    "67f0e9459642ff129d0a56d743b9f2892bb4c57ef9da7cd7911bb0a6c09ea39d",
+    "944ad0c4ff73dd0f177e3fa49bf758eb9de5e2aa1d013c4d25bbdda0bc8a5ef6",
+    "08a0d1f2caeebaad5f17d1e21df4cd8eb2486652cc35a715c495d16a3ce8da93",
+    "1cf7c26c29be36521ab998303e39d772a195da089378db021118134171fab078",
+    "99b61abfc171d4374cbcb3589e32679f5bf91b2098174b36459eea5636923fb4",
+    "0be1a09ecdb59cc8461cd3963c8904eb5ce701174b3d47d4522c86a4b9f840a9",
+    "7f4676c3b607977c39e1ed2bfb5c548c09b231a2cbd9c9122000fe9c96042521",
+    "0ee478b37516054d367e3dbc3273e0c90dab178fe64ab2b326f66b0ff252fe67",
+    "55ca09c4fd5278527e1d98fe6c4143c5391474cb71f2c47303628d82da264383",
+    "d417ea2940e0bb737f3d4fdbfca82da78a2b9da266d05b29d55c4efa125a2d7b"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": "0.1",
+  "type": "container",
+  "meta": {
+    "trigger": "dashboard",
+    "system_requirements": {
+      "vram_total_mb": 8192
+    }
+  },
+  "ops": [
+    {
+      "type": "container/run",
+      "id": "vllm-qwen25-15b",
+      "args": {
+        "image": "docker.io/vllm/vllm-openai:v0.32.0-cu129",
+        "entrypoint": [
+          "vllm",
+          "serve"
+        ],
+        "cmd": [
+          "/models/qwen2.5-1.5b-instruct",
+          "--served-model-name",
+          "qwen2.5-1.5b-instruct",
+          "--dtype",
+          "float16",
+          "--port",
+          "8000",
+          "--max-model-len",
+          "4096",
+          "--generation-config",
+          "vllm",
+          "--logprobs-mode",
+          "raw_logprobs",
+          "--return-tokens-as-token-ids"
+        ],
+        "env": {
+          "HF_HUB_OFFLINE": "1"
+        },
+        "gpu": true,
+        "expose": [
+          {
+            "port": 8000,
+            "health_checks": [
+              {
+                "type": "http",
+                "path": "/health",
+                "method": "GET",
+                "expected_status": 200,
+                "continuous": true
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "type": "HF",
+            "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+            "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "target": "/models/qwen2.5-1.5b-instruct"
+          }
+        ]
+      }
+    }
+  ]
+}

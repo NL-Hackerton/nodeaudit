@@ -1,0 +1,31 @@
+{
+  "claimed_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "claimed_revision": "main",
+  "prompts": "prompts/prompts.jsonl",
+  "max_new_tokens": 128,
+  "decodings": [
+    {
+      "temperature": 0.0
+    }
+  ],
+  "k_positions": 32,
+  "verifier_seed": 1234,
+  "reference": {
+    "label": "reference_fp32",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "float32",
+    "attn": "sdpa",
+    "device": "cuda"
+  },
+  "providers": [
+    {
+      "label": "honest_cpu_fp32",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "float32",
+      "attn": "sdpa",
+      "device": "cpu",
+      "batch_size": 1,
+      "honest": true
+    }
+  ]
+}

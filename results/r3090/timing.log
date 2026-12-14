@@ -1,0 +1,6 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[gen] honest_fp16_b1 T=0.0: 30 rows, 3390 tok, 76.8s
+[gen] honest_fp16_b1 T=0.7: 30 rows, 3443 tok, 79.1s
+[verify] honest_fp16_b1.greedy: 30 checks, 1.6s
+[verify] honest_fp16_b1.t0.7: 30 checks, 1.6s

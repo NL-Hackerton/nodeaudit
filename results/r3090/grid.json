@@ -1,0 +1,138 @@
+{
+  "claimed_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "claimed_revision": "main",
+  "prompts": "prompts/prompts.jsonl",
+  "max_new_tokens": 128,
+  "decodings": [
+    {
+      "temperature": 0.0
+    },
+    {
+      "temperature": 0.7,
+      "seed": 11
+    }
+  ],
+  "k_positions": 32,
+  "verifier_seed": 1234,
+  "reference": {
+    "label": "reference_fp32",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "float32",
+    "attn": "sdpa",
+    "device": "cuda"
+  },
+  "providers": [
+    {
+      "label": "honest_fp16_b1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "float16",
+      "attn": "sdpa",
+      "batch_size": 1,
+      "honest": true
+    },
+    {
+      "label": "honest_fp16_b8",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "float16",
+      "attn": "sdpa",
+      "batch_size": 8,
+      "honest": true
+    },
+    {
+      "label": "honest_fp32_b1",
+      "dtype": "float32",
+      "attn": "sdpa",
+      "honest": true,
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "batch_size": 1
+    },
+    {
+      "label": "honest_fp32_eager",
+      "dtype": "float32",
+      "attn": "eager",
+      "honest": true,
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "batch_size": 1
+    },
+    {
+      "label": "gray_bf16_b1",
+      "dtype": "bfloat16",
+      "attn": "sdpa",
+      "honest": null,
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "batch_size": 1
+    },
+    {
+      "label": "cheat_int8",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "float16",
+      "quant": "int8",
+      "batch_size": 1,
+      "honest": false
+    },
+    {
+      "label": "cheat_nf4",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "float16",
+      "quant": "nf4",
+      "batch_size": 1,
+      "honest": false
+    },
+    {
+      "label": "cheat_0.5b",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dtype": "float16",
+      "attn": "sdpa",
+      "batch_size": 1,
+      "honest": false
+    }
+  ],
+  "gguf_providers": [
+    {
+      "label": "honest_gguf_fp16",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "file": "qwen2.5-1.5b-instruct-fp16.gguf",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "honest": true
+    },
+    {
+      "label": "cheat_gguf_q8_0",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "file": "qwen2.5-1.5b-instruct-q8_0.gguf",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "honest": false
+    },
+    {
+      "label": "cheat_gguf_q4_k_m",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "honest": false
+    }
+  ],
+  "forgeries": [
+    {
+      "label": "cheat_0.5b_forged",
+      "source": "cheat_0.5b",
+      "scorer": {
+        "label": "scorer_fp16",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dtype": "float16",
+        "attn": "sdpa",
+        "device": "cuda"
+      }
+    },
+    {
+      "label": "cheat_0.5b_forged_first32",
+      "source": "cheat_0.5b",
+      "first_n": 32,
+      "scorer": {
+        "label": "scorer_fp16",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dtype": "float16",
+        "attn": "sdpa",
+        "device": "cuda"
+      }
+    }
+  ]
+}

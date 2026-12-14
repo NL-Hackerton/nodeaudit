@@ -1,0 +1,29 @@
+[project]
+name = "nodeaudit"
+version = "0.1.0"
+description = "Spot-check whether an untrusted GPU node really served the open-weight model it claims"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4",
+  "transformers>=4.46",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+quant = ["bitsandbytes>=0.45", "accelerate>=1.0"]
+plots = ["matplotlib>=3.8"]
+
+[project.scripts]
+nodeaudit = "nodeaudit.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["nodeaudit"]
+
+[tool.setuptools.package-data]
+nodeaudit = ["thresholds.json"]

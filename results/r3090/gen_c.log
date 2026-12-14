@@ -1,0 +1,8 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+[gen] honest_gguf_fp16 T=0.0: 120 rows, 13661 tok, 103.1s
+[gen] honest_gguf_fp16 T=0.7: 120 rows, 13814 tok, 138.3s
+[gen] cheat_gguf_q8_0 T=0.0: 120 rows, 13724 tok, 75.9s
+[gen] cheat_gguf_q8_0 T=0.7: 120 rows, 13786 tok, 110.4s
+[gen] cheat_gguf_q4_k_m T=0.0: 120 rows, 13628 tok, 66.4s
+[gen] cheat_gguf_q4_k_m T=0.7: 120 rows, 14055 tok, 105.0s

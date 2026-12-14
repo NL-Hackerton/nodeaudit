@@ -1,0 +1,9 @@
+phase,label,temperature,transcripts,tokens,seconds
+generate,honest_fp16_b8,0.0,120,13664,50.003
+generate,honest_fp16_b8,0.7,120,13752,53.272
+generate,honest_fp32_b1,0.0,120,13651,1148.766
+generate,honest_fp32_b1,0.7,120,13558,316.139
+generate,cheat_nf4,0.0,120,13454,417.581
+generate,cheat_nf4,0.7,120,13725,434.038
+generate,cheat_0.5b,0.0,120,13785,347.781
+generate,cheat_0.5b,0.7,120,14122,344.393
