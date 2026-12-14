@@ -13,6 +13,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.patches  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 NICE = {
@@ -23,7 +24,9 @@ NICE = {
     "honest_3080ti_fp16_b8": "honest · HF fp16 · RTX 3080 Ti · batch 8",
     "honest_fp32_eager": "honest · HF fp32 · eager attention",
     "honest_gguf_fp16": "honest · llama.cpp fp16 (same weights)",
+    "honest_vllm_float16": "honest · vLLM fp16 · RTX 4000 Ada",
     "gray_bf16_b1": "gray · HF bf16",
+    "honest_vllm": "gray · vLLM default (bf16)",
     "cheat_int8": "swap · bitsandbytes int8",
     "cheat_gguf_q8_0": "swap · GGUF Q8_0",
     "cheat_gguf_q4_k_m": "swap · GGUF Q4_K_M",
@@ -45,10 +48,45 @@ def color(e: dict) -> str:
     return "#d55e00"
 
 
+def extra_rows(run: Path) -> list[dict]:
+    """vLLM runs live in sibling result folders; summarise their greedy checks."""
+    rows = []
+    for name, label, honest in (("vllm", "honest_vllm", None), ("vllm_fp16", "honest_vllm_float16", True)):
+        path = run.parent / name / "checks.jsonl"
+        if path.exists():
+            vals = [json.loads(line)["lp_dev"] for line in path.read_text().splitlines() if line.strip()]
+            rows.append({"provider": label, "honest": honest, "lp_dev_mean": sum(vals) / len(vals), "temperature": 0.0})
+    return rows
+
+
+def fig_flow(out: Path) -> None:
+    fig, ax = plt.subplots(figsize=(10, 2.6))
+    ax.axis("off")
+    boxes = [
+        (0.02, "Untrusted node\n(vLLM, llama.cpp, ...)\nclaims model X"),
+        (0.23, "Transcript\nprompt ids, output ids,\nreported log-probs"),
+        (0.44, "Verifier holds X\none fp32 forward pass\nover prompt + output"),
+        (0.65, "Scores\nlp_dev: reported vs ref.\nmargin: argmax gap"),
+        (0.86, "Threshold for the\nnode's engine + dtype\n-> PASS / FAIL"),
+    ]
+    for x, text in boxes:
+        ax.add_patch(matplotlib.patches.FancyBboxPatch((x, 0.22), 0.15, 0.56, boxstyle="round,pad=0.01",
+                                                       fc="#eef6f1", ec="#2b6e4f"))
+        ax.text(x + 0.075, 0.5, text, ha="center", va="center", fontsize=8)
+    for x, _ in boxes[:-1]:
+        ax.annotate("", xy=(x + 0.205, 0.5), xytext=(x + 0.165, 0.5), arrowprops=dict(arrowstyle="->", lw=1.5))
+    ax.set_xlim(0, 1.03)
+    ax.set_ylim(0, 1)
+    fig.tight_layout()
+    fig.savefig(out / "fig0_flow.png", dpi=170)
+    plt.close(fig)
+
+
 def fig_drift(run: Path, out: Path) -> None:
     rows = [e for e in json.loads((run / "analysis_hf" / "summary.json").read_text()) if e["temperature"] == 0]
+    rows += extra_rows(run)
     rows = sorted(rows, key=lambda e: ORDER.index(e["provider"]), reverse=True)
-    fig, ax = plt.subplots(figsize=(9, 5.2))
+    fig, ax = plt.subplots(figsize=(9, 5.8))
     vals = [max(e["lp_dev_mean"], 1e-6) for e in rows]
     ax.barh([NICE[e["provider"]] for e in rows], vals, color=[color(e) for e in rows])
     for y, v in enumerate(vals):
@@ -114,6 +152,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    fig_flow(args.out)
     fig_drift(args.run, args.out)
     fig_calibration(args.run, args.out)
     fig_forgery(args.run, args.out)
